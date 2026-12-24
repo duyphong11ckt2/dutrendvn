@@ -111,7 +111,7 @@ $('taste').onclick=panel;
 const here=()=>Math.round(m.scrollTop/m.children[0].offsetHeight),step=d=>m.children[Math.max(0,Math.min(m.children.length-1,here()+d))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 addEventListener('message',v=>{if(v.origin!=M||!v.data?.['x-tiktok-player'])return;const f=[...m.querySelectorAll('iframe')].find(f=>f.contentWindow==v.source);if(!f)return;f.live=1;const c=f.closest('.c');
 if(v.data.type=='onPlayerReady'){say(f,'play');if(+c.dataset.i==loud)say(f,'unMute')}
-if(v.data.type=='onPlayerError'&&[1001,2001].includes(+(v.data.value?.errorCode??v.data.value))){fail(f,'Clip này không còn xem được ở đây.')}});
+if(v.data.type=='onPlayerError')fail(f,[1001,2001].includes(+(v.data.value?.errorCode??v.data.value))?'Clip này không còn xem được ở đây. Hãy bấm Đổi clip.':'TikTok chưa tải được clip này. Bấm để thử lại.')});
 $('up').onclick=()=>step(-1);$('dn').onclick=()=>step(1);
 addEventListener('keydown',v=>{if($('dlg').open)return;const d={ArrowDown:1,ArrowUp:-1}[v.key];if(d){v.preventDefault();return step(d)}
 if(v.key=='ArrowRight'||v.key=='ArrowLeft'){const s=m.children[here()],i=front(s),b=i-i%PER;pull(b+(i-b+(v.key=='ArrowRight'?1:PER-1))%PER)}});
