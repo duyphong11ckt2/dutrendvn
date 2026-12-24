@@ -92,7 +92,9 @@ d.innerHTML=`<p class="k">${e(S[t.s])}, ${R[t.r]}</p><h2>${e(t.name)}</h2><p cla
 function load(i,force){const x=L[i],c=clip(x),v=tile(i).querySelector('.v');if(!x.shown||force){x.shown=1;seen.push(c.id);keep()}if(v.querySelector('iframe')&&!force)return;v.querySelector('iframe')?.remove();
 const f=document.createElement('iframe');f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Clip của '+c.u;
 f.src=c.fb?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(link(c))+'&show_text=false&autoplay=true&mute=1&width=360':`${M}/player/v1/${c.id}?autoplay=1&loop=1&rel=0&muted=1&controls=0`;
-tile(i).classList.toggle('fb',!!c.fb);v.querySelector('span').textContent='Đang tải clip';v.querySelector('.tap').before(f)}
+tile(i).classList.toggle('fb',!!c.fb);v.querySelector('span').textContent='Đang tải clip';v.querySelector('.tap').before(f);v.querySelector('.tap i').textContent='Bấm để nghe';tile(i).classList.remove('bad');
+if(!c.fb)setTimeout(()=>{if(f.isConnected&&!f.live)fail(f,'TikTok chưa tải được clip này. Bấm để thử lại.')},15000)}
+function fail(f,msg){const c=f.closest('.c');if(loud==+c.dataset.i)hear(-1);f.parentNode.querySelector('span').textContent=msg;c.classList.add('bad');c.querySelector('.tap i').textContent='Thử lại';f.remove()}
 function drop(i){tile(i)?.querySelector('iframe')?.remove();if(loud==i)hear(-1)}
 function hear(i){clearTimeout(heard);if(loud>=0){const o=tile(loud);say(o?.querySelector('iframe'),'mute');o?.classList.remove('on');if(o)o.querySelector('.tap i').textContent='Bấm để nghe'}
 loud=i;if(i<0||clip(L[i]).fb){loud=-1;return}heard=setTimeout(()=>L[i]&&learn(L[i].t,1),6000);const c=tile(i);say(c.querySelector('iframe'),'unMute');c.classList.add('on');c.querySelector('.tap i').textContent='Đang nghe'}
@@ -100,22 +102,23 @@ function pull(i){const s=sec(i),o=front(s);if(o==i)return hear(loud==i?-1:i);con
 if(clip(L[o]).fb)load(o,true); // Facebook không có lệnh tắt tiếng từ ngoài, nên tải lại ở chế độ im lặng.
 hear(i);info(s)}
 function draw(){document.querySelectorAll('[data-r]').forEach(b=>{const on=b.dataset.r==reg;b.setAttribute('aria-pressed',on);if(on)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60});L=[];hear(-1);m.innerHTML='';ob?.disconnect();
+// Chỉ tải 4 clip đang xem, và chỉ khi người xem dừng lại: lướt nhanh mà tải hết thì TikTok sẽ chặn vì quá nhiều lượt gọi.
 // Chỉ tải 4 clip đang xem, cho nhẹ máy và không vượt giới hạn nhúng.
-ob=new IntersectionObserver(a=>a.forEach(x=>{x.target.classList.toggle('in',x.isIntersecting);x.target.querySelectorAll('.c').forEach(c=>x.isIntersecting?load(+c.dataset.i):drop(+c.dataset.i));if(x.isIntersecting)fill()}),{root:m,threshold:.35});fill();m.scrollTop=0}
+ob=new IntersectionObserver(a=>a.forEach(x=>{x.target.classList.toggle('in',x.isIntersecting);clearTimeout(x.target.wait);const cs=[...x.target.querySelectorAll('.c')];if(x.isIntersecting){fill();x.target.wait=setTimeout(()=>cs.forEach((c,j)=>setTimeout(()=>x.target.isConnected&&x.target.classList.contains('in')&&load(+c.dataset.i),j*200)),350)}else cs.forEach(c=>drop(+c.dataset.i))}),{root:m,threshold:.35});fill();m.scrollTop=0}
 function panel(){const a=Object.entries(taste).filter(x=>T[x[0]]&&Math.abs(x[1])>.15).sort((a,b)=>b[1]-a[1]);
 $('g').innerHTML=`<h2>Có vẻ bạn thích</h2>${a.length?`<ul>${a.map(([k,v])=>`<li><span>${T[k][0]}</span><i class="${v<0?'n':''}" style="width:${Math.abs(v)*20}%;background:${T[k][1]}"></i></li>`).join('')}</ul>${a.some(x=>x[1]<0)?'<p>Thanh viền trống là loại bạn sẽ ít thấy.</p>':''}`:'<p>Chưa có gì. Hãy thả tim, bật tiếng hoặc xem cách làm một clip, các màn hình sau sẽ theo gu của bạn.</p>'}<p class="m">Thông tin này chỉ nằm trong trình duyệt của bạn, không gửi đi đâu.</p><div class="b">${a.length?'<button data-reset>Học lại từ đầu</button>':''}<button data-x>Đóng</button></div>`;$('dlg').showModal()}
 $('taste').onclick=panel;
 const here=()=>Math.round(m.scrollTop/m.children[0].offsetHeight),step=d=>m.children[Math.max(0,Math.min(m.children.length-1,here()+d))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-addEventListener('message',v=>{if(v.origin!=M||!v.data?.['x-tiktok-player'])return;const f=[...m.querySelectorAll('iframe')].find(f=>f.contentWindow==v.source);if(!f)return;const c=f.closest('.c');
+addEventListener('message',v=>{if(v.origin!=M||!v.data?.['x-tiktok-player'])return;const f=[...m.querySelectorAll('iframe')].find(f=>f.contentWindow==v.source);if(!f)return;f.live=1;const c=f.closest('.c');
 if(v.data.type=='onPlayerReady'){say(f,'play');if(+c.dataset.i==loud)say(f,'unMute')}
-if(v.data.type=='onPlayerError'&&[1001,2001].includes(+(v.data.value?.errorCode??v.data.value))){f.parentNode.querySelector('span').textContent='Clip này không còn xem được ở đây.';f.remove()}});
+if(v.data.type=='onPlayerError'&&[1001,2001].includes(+(v.data.value?.errorCode??v.data.value))){fail(f,'Clip này không còn xem được ở đây.')}});
 $('up').onclick=()=>step(-1);$('dn').onclick=()=>step(1);
 addEventListener('keydown',v=>{if($('dlg').open)return;const d={ArrowDown:1,ArrowUp:-1}[v.key];if(d){v.preventDefault();return step(d)}
 if(v.key=='ArrowRight'||v.key=='ArrowLeft'){const s=m.children[here()],i=front(s),b=i-i%PER;pull(b+(i-b+(v.key=='ArrowRight'?1:PER-1))%PER)}});
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)m.addEventListener('pointermove',v=>{m.style.setProperty('--mx',(v.clientX/innerWidth-.5).toFixed(3));m.style.setProperty('--my',(v.clientY/innerHeight-.5).toFixed(3))});
 document.addEventListener('click',async v=>{if(v.target==$('dlg'))return $('dlg').close();const l=v.target.closest('[data-t],button');if(!l)return;const d=l.dataset,s=l.closest('.s'),i=s?front(s):-1,x=L[i];
 if('t' in d)return learn(x.t,1.5);
-if(d.r){reg=d.r;draw()}else if(l.className=='tap')pull(+l.closest('.c').dataset.i);else if('x' in d)$('dlg').close();else if('reset' in d){taste={};like=new Set;keep();$('dlg').close();draw()}
+if(d.r){reg=d.r;draw()}else if(l.className=='tap'){const c=l.closest('.c');c.classList.contains('bad')?load(+c.dataset.i,true):pull(+c.dataset.i)}else if('x' in d)$('dlg').close();else if('reset' in d){taste={};like=new Set;keep();$('dlg').close();draw()}
 else if('h' in d){const h=s.querySelector('.how');h.hidden=!h.hidden;s.firstChild.classList.toggle('o',!h.hidden);l.setAttribute('aria-expanded',!h.hidden);l.textContent=h.hidden?'Cách làm':'Thu gọn';if(!h.hidden)learn(x.t,1)}
 else if('n' in d){const on=loud==i;x.k++;load(i,true);info(s);hear(on?i:-1);s.querySelector('[data-n]').focus()}
 else if('k' in d){const id=clip(x).id,on=!like.has(id);on?like.add(id):like.delete(id);l.setAttribute('aria-pressed',on);learn(x.t,on?2:-2)}
