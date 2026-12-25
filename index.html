@@ -6,6 +6,7 @@
 <meta property="og:url" content="https://duyphong11ckt2.github.io/dutrendvn/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN"><meta property="og:description" content="Clip trend Việt Nam, cách làm và caption, gom về một chỗ.">
+<link rel="preconnect" href="https://www.tiktok.com"><link rel="preconnect" href="https://www.facebook.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
 <style>
 @property --a{syntax:"<color>";inherits:true;initial-value:#ff8fa3}
@@ -21,13 +22,15 @@ main{height:100dvh;padding-top:56px;overflow:hidden auto;scroll-snap-type:y mand
 .t{display:grid;grid-template-columns:repeat(4,var(--w));gap:30px;justify-content:center;transform-style:preserve-3d;transform:rotateY(calc(var(--mx,0)*4deg)) rotateX(calc(var(--my,0)*-3deg));transition:transform .25s ease-out;pointer-events:none}
 .t::before{content:"";position:absolute;left:-8vw;right:-8vw;top:16%;height:62%;border:2px solid var(--a);border-radius:50%;opacity:.6;transform:translateZ(-60px) rotateZ(-4deg)}
 .c{--y:0px;--r:0deg;--e:0px;pointer-events:auto;position:relative;opacity:0;translate:0 90px;transform:translateY(var(--y)) rotateY(var(--r)) scale(var(--z,1));transition:transform .5s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.in .c{opacity:1;translate:0 0}
+.in .c,.warm .c{opacity:1;translate:0 0}
+/* Màn kế tiếp nằm khuất ngay trên màn đang xem để trình phát khởi động trước; ngoài màn hình thì trình duyệt không cho chạy. */
+.pre{overflow:visible}.pre .g{translate:0 calc(var(--h)*-1);opacity:.01;pointer-events:none}.pre .g *{pointer-events:none!important;transition:none}
 .c:nth-child(1){--y:14px;--r:13deg}.c:nth-child(2){--y:-14px;--r:5deg;transition-delay:.06s}.c:nth-child(3){--y:14px;--r:-5deg;transition-delay:.12s}.c:nth-child(4){--y:-14px;--r:-13deg;transition-delay:.18s}
 .c[data-p="0"]{--z:1.035;--r:0deg;z-index:2}
-.v{position:relative;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ffffff33}
+.v{position:relative;aspect-ratio:9/16;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 58%,#120a18),#120a18 78%);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #ffffff33}
 [data-p="0"] .v{box-shadow:0 0 0 3px var(--a)}
 .c>b{display:block;margin-top:9px;font-weight:600;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c)}
-.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.v>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:20px}
+.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:.01;transition:opacity .2s}.ok .v iframe{opacity:1}.v>span{font-weight:600;overflow-wrap:anywhere}.auto [data-p="0"] .v::after{content:"";position:absolute;z-index:2;left:0;bottom:0;width:100%;height:5px;background:var(--a);transform:scaleX(var(--pt,0));transform-origin:0 0;transition:transform .3s linear;pointer-events:none}.v>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:20px}
 .tap{position:absolute;inset:0;width:100%;z-index:1}
 .tap i{position:absolute;left:10px;bottom:10px;font-style:normal;font-weight:600;font-size:14px;background:#120a18d9;border-radius:16px;padding:5px 12px;opacity:0;transition:opacity .15s}.tap:hover i,.tap:focus-visible i,.on .tap i{opacity:1}.on .tap i{background:var(--a);color:#150a1a}
 [data-p="0"].fb .tap{display:none}
@@ -35,7 +38,7 @@ main{height:100dvh;padding-top:56px;overflow:hidden auto;scroll-snap-type:y mand
 .i h2{font:600 clamp(22px,2.3vw,34px)/1.2 Unbounded,"Inter Tight",sans-serif;letter-spacing:-.03em;grid-row:1}
 .k{display:none}.w{grid-row:2;color:#efe6f4}.m{color:var(--soft);font-size:14px}.i>.m{grid-row:3}.i>.b{grid-column:2;grid-row:1/4}
 .b{display:flex;flex-wrap:wrap;gap:8px}.b>*{min-height:46px;padding:0 18px;border-radius:23px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:#fff;background:#ffffff1f}
-.b .f{background:var(--a);color:#150a1a}.b .h{padding:0;width:46px;justify-content:center}.h svg{fill:none;stroke:#fff;stroke-width:1.8}.h[aria-pressed=true] svg{fill:var(--a);stroke:var(--a)}
+.b .f{background:var(--a);color:#150a1a}.b button:disabled{opacity:.4}.p .f{--a:#ff8fa3}.b [data-mk][aria-pressed=true],.b [data-a][aria-pressed=true]{background:#fff;color:#150a1a}.b .h{padding:0;width:46px;justify-content:center}.h svg{fill:none;stroke:#fff;stroke-width:1.8}.h[aria-pressed=true] svg{fill:var(--a);stroke:var(--a)}
 .how{position:absolute;right:0;bottom:calc(100% + 10px);width:min(460px,92vw);background:var(--up);border:1px solid #ffffff2e;border-radius:20px;padding:20px;display:grid;gap:12px}.how[hidden]{display:none}ol{padding-left:20px}li{padding:2px 0}
 nav{position:fixed;z-index:6;right:10px;top:50%;display:grid;gap:8px}nav button{width:44px;height:44px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}
 dialog{border:0;padding:0;background:var(--up);color:#fff;border-radius:22px;width:min(560px,94vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#0b0510cc}
@@ -47,11 +50,11 @@ header{gap:12px;font-size:14px;padding-inline:14px}header b{font-size:14px}nav{d
 .c:nth-child(n){--r:0deg}.c:nth-child(odd){--y:0px}.c:nth-child(even){--y:14px}.c[data-p="0"]{--z:1}
 .c>b{font-size:14px;margin-top:5px;line-height:18px}.v{border-radius:14px}.tap i{opacity:1;font-size:13px;left:7px;bottom:7px;padding:4px 10px}
 .i{width:100%;min-width:0;padding:0 14px;gap:2px 10px;min-height:0;grid-template-columns:minmax(0,1fr)}.i h2{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.w{display:none}.i>.m{grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i>.b{grid-column:1;grid-row:3;margin-top:6px}
-.b>*{min-height:44px;padding:0 16px}.how{left:4vw;right:4vw;width:auto}}
+.b{gap:6px}.b>*{min-height:44px;padding:0 13px}.b .h{width:44px}.how{left:4vw;right:4vw;width:auto}}
 @media(max-height:620px) and (min-aspect-ratio:1/1){.w,.i>.m{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><b>Đu Trend</b><div class="tabs" role="group" aria-label="Chủ đề"><button data-r="you">Cho bạn</button><button data-r="kpop">Kpop</button><button data-r="game">Game</button><button data-r="ai">AI</button><button data-r="drama">Drama</button><button data-r="anime">Anime</button><button data-r="school">Học đường</button><button data-r="comedy">Hài</button><button data-r="beauty">Làm đẹp</button><button data-r="style">Thời trang</button><button data-r="showbiz">Showbiz</button><button data-r="vn">Việt Nam</button><button data-r="ww">Thế giới</button></div><button id="taste">Gu của tôi</button></header>
+<header><b>Đu Trend</b><div class="tabs" role="group" aria-label="Chủ đề"><button data-r="you">Cho bạn</button><button data-r="mix" aria-haspopup="dialog">Mix</button><button data-r="kpop">Kpop</button><button data-r="game">Game</button><button data-r="ai">AI</button><button data-r="drama">Drama</button><button data-r="anime">Anime</button><button data-r="school">Học đường</button><button data-r="comedy">Hài</button><button data-r="beauty">Làm đẹp</button><button data-r="style">Thời trang</button><button data-r="showbiz">Showbiz</button><button data-r="vn">Việt Nam</button><button data-r="ww">Thế giới</button></div><button id="taste">Gu của tôi</button></header>
 <main id="m" tabindex="0" aria-label="Các clip trend"></main>
 <nav aria-label="Chuyển màn hình"><button id="up" aria-label="Lên"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M4 13l6-6 6 6"/></svg></button><button id="dn" aria-label="Xuống"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg></button></nav>
 <dialog id="dlg" aria-label="Gu của tôi"><div class="p" id="g"></div></dialog>
@@ -63,7 +66,7 @@ const $=i=>document.getElementById(i),m=$('m'),e=s=>String(s??'').replace(/[&<>"
 const S={hot:'Đang nóng',up:'Đang lên',long:'Bền',cool:'Đang nguội',top:'Xem nhiều'},R={vn:'Việt Nam',ww:'thế giới'};
 const T={comedy:['Hài','#ffa04d'],lipsync:['Nhép thoại','#ff7fc4'],effects:['Hiệu ứng','#5fdcff'],friends:['Bạn bè','#7cc8ff'],love:['Cặp đôi','#ff6f8f'],party:['Tiệc tùng','#ffd45e'],style:['Thời trang','#b89bff'],glowup:['Lột xác','#e39bff'],money:['Chi tiêu','#57e39f'],home:['Nhà cửa','#ff8a5c'],beauty:['Làm đẹp','#ff86b8'],food:['Nấu ăn','#ff8a5c'],sport:['Thể thao','#4fd2ff'],game:['Game','#8f8bff'],handmade:['Tự tay làm','#ff5f57'],showbiz:['Showbiz','#ffc34d'],kpop:['Kpop','#ff63c9'],ai:['AI','#63f0d6'],drama:['Drama','#ff7590'],anime:['Anime','#a08dff'],school:['Học đường','#86e36f']};
 const col=t=>T[t.top[0]][1];
-let reg='you',L=[],loud=-1,ob,seen=[],like=new Set,taste={},heard;
+let reg='you',L=[],loud=-1,seen=[],like=new Set,taste={},heard;
 const clip=x=>x.t.clips[x.k%x.t.clips.length],old=c=>{if(c.fb)return'';const d=new Date(Number(BigInt(c.id)>>32n)*1000);return Date.now()-d>75*864e5?', đăng tháng '+(d.getMonth()+1)+'/'+d.getFullYear():''},by=c=>(c.ad?'Tài trợ, ':'')+(c.fb?'Facebook, ':'TikTok, @')+c.u+(c.n?', '+c.n:'')+old(c);
 const link=c=>c.fb?'https://www.facebook.com/reel/'+c.id:`${M}/@${encodeURIComponent(c.u)}/${c.k=='photo'?'photo':'video'}/${c.id}`;
 try{const s=JSON.parse(localStorage.getItem('dt-taste')||'{}');taste=s.taste||{};seen=s.seen||[];like=new Set(s.like||[])}catch{}
@@ -72,11 +75,16 @@ const tile=i=>m.querySelector(`.c[data-i="${i}"]`),sec=i=>m.children[i/PER|0],fr
 // Gu chỉ lưu trong trình duyệt. Mỗi chủ đề có một điểm, hành động của người xem làm điểm lên xuống.
 const score=t=>t.top.reduce((a,k)=>a+(taste[k]||0),0)/t.top.length;
 function learn(t,n){for(const k in taste)taste[k]*=.97;t.top.forEach(k=>taste[k]=Math.max(-5,Math.min(5,(taste[k]||0)+n)));keep();
-const now=Math.round(m.scrollTop/m.children[0].offsetHeight);while(m.children.length>now+1){ob.unobserve(m.lastChild);m.lastChild.remove();L.length-=PER}fill()}
+const now=Math.round(m.scrollTop/m.children[0].offsetHeight);while(m.children.length>now+1){m.lastChild.remove();L.length-=PER}fill()}
 // Clip chưa xem ra trước, rồi tới clip xem lâu nhất. Ba trong bốn clip theo gu, clip thứ tư là bất ngờ.
 const YOUNG=['kpop','game','ai','drama','anime','school']; // mục Cho bạn ưu tiên các chủ đề này
-const inTab=t=>reg=='you'||t.r==reg||t.top.includes(reg);
-function next(j){const T2=DATA.filter(inTab),all=T2.flatMap(t=>t.clips.map((c,k)=>({t,k,id:c.id,c})));
+let mix=['game','ai','kpop'];try{const a=JSON.parse(localStorage['dt-mix']).filter(k=>T[k]);if(a.length)mix=a}catch{}
+const inTab=t=>reg=='you'||reg=='mix'&&t.top.some(k=>mix.includes(k))||t.r==reg||t.top.includes(reg);
+function next(j){let T2=DATA.filter(inTab);
+// Mix: mỗi ô một thể loại theo lượt. Cho bạn: 4 ô là 4 thể loại khác nhau, 2 ô đầu là chủ đề giới trẻ.
+if(reg=='mix'){const k=mix[L.length%mix.length];T2=T2.filter(t=>t.top.includes(k))}
+if(reg=='you'){const had=L.slice(L.length-j).map(x=>x.t.top[0]),a=T2.filter(t=>!had.includes(t.top[0])),was=new Set([...seen,...L.map(x=>clip(x).id)]),y=j<2?a.filter(t=>YOUNG.includes(t.top[0])&&t.clips.some(c=>!was.has(c.id))):a;T2=y.length?y:a}
+const all=T2.flatMap(t=>t.clips.map((c,k)=>({t,k,id:c.id,c})));
 const cur=L.slice(L.length-j),usedT=cur.map(x=>x.t),usedC=cur.map(x=>clip(x).id),hasFb=cur.some(x=>clip(x).fb);
 const hist=[...seen,...L.filter(x=>!x.shown).map(x=>clip(x).id)],age=id=>hist.lastIndexOf(id);
 const ok=x=>!usedC.includes(x.id),free=x=>ok(x)&&!usedT.includes(x.t),want=T2.length<PER?ok:free;
@@ -86,41 +94,71 @@ const prev=L.slice(-PER-j,j?-j:undefined).map(x=>x.t);
 const w=p.map(x=>(j==PER-1?1:Math.exp(score(x.t)*.9))*(prev.includes(x.t)?.35:1)*(x.c.fb&&hasFb?.15:1)*(x.c.ad?.5:1)/Math.sqrt(x.t.clips.length)*(reg!='you'?1:x.t.top.some(k=>YOUNG.includes(k))?2:x.t.r=='ww'?.6:1));
 let z=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<p.length-1&&(z-=w[i])>0)i++;return{t:p[i].t,k:p[i].k}}
 function fill(){while(m.scrollHeight-m.scrollTop<m.clientHeight*4||!m.children.length){const p=L.length,s=document.createElement('section');s.className='s';for(let j=0;j<PER;j++)L.push(next(j));
-s.innerHTML='<div class="i"></div><div class="g"><div class="t">'+L.slice(p).map((x,j)=>`<div class="c" style="--c:${col(x.t)}" data-p="${j}" data-i="${p+j}"><div class="v"><span>Đang tải clip</span><button class="tap" aria-label="Xem ${e(x.t.name)}"><i>Bấm để nghe</i></button></div><b>${e(x.t.name)}</b></div>`).join('')+'</div></div>';m.append(s);info(s);ob.observe(s)}}
+s.innerHTML='<div class="i"></div><div class="g"><div class="t">'+L.slice(p).map((x,j)=>`<div class="c" style="--c:${col(x.t)}" data-p="${j}" data-i="${p+j}"><div class="v"><span>@${e(clip(x).u)}</span><button class="tap" aria-label="Xem ${e(x.t.name)}"><i>Bấm để nghe</i></button></div><b>${e(x.t.name)}</b></div>`).join('')+'</div></div>';m.append(s);info(s)}}
 function info(s){const i=front(s),x=L[i],t=x.t,c=clip(x),d=s.firstChild;s.style.setProperty('--a',col(t));d.classList.remove('o');
-d.innerHTML=`<p class="k">${e(S[t.s])}, ${R[t.r]}</p><h2>${e(t.name)}</h2><p class="w">${e(t.what)}</p><p class="m">${e(by(c))}</p><div class="b"><button class="f" data-h aria-expanded="false">Cách làm</button><button data-n>Đổi clip</button><button class="h" data-k aria-pressed="${like.has(c.id)}" aria-label="Thích clip này"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.400 3.500 9.200A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.600c0 6.200-8.500 11.300-8.500 11.300z"/></svg></button></div><div class="how" hidden><ol>${t.how.map(h=>`<li>${e(h)}</li>`).join('')}</ol>${t.warn?`<p>${e(t.warn)}</p>`:''}<p class="m">Caption: ${e(t.cap)}</p><div class="b"><button data-c>Chép caption</button><a target="_blank" rel="noopener" href="${link(c)}" data-t>Mở ${c.fb?'Facebook':'TikTok'}</a><button data-less>Ít loại này lại</button></div></div>`}
-function load(i,force){const x=L[i],c=clip(x),v=tile(i).querySelector('.v');if(!x.shown||force){x.shown=1;seen.push(c.id);keep()}if(v.querySelector('iframe')&&!force)return;v.querySelector('iframe')?.remove();
+d.innerHTML=`<p class="k">${e(S[t.s])}, ${R[t.r]}</p><h2>${e(t.name)}</h2><p class="w">${e(t.what)}</p><p class="m">${e(by(c))}</p><div class="b"><button class="f" data-h aria-expanded="false">Cách làm</button><button data-n>Đổi clip</button><button data-a aria-pressed="${auto}">Tự chuyển</button><button class="h" data-k aria-pressed="${like.has(c.id)}" aria-label="Thích clip này"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.400 3.500 9.200A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.600c0 6.200-8.500 11.300-8.500 11.300z"/></svg></button></div><div class="how" hidden><ol>${t.how.map(h=>`<li>${e(h)}</li>`).join('')}</ol>${t.warn?`<p>${e(t.warn)}</p>`:''}<p class="m">Caption: ${e(t.cap)}</p><div class="b"><button data-c>Chép caption</button><a target="_blank" rel="noopener" href="${link(c)}" data-t>Mở ${c.fb?'Facebook':'TikTok'}</a><button data-less>Ít loại này lại</button></div></div>`}
+function load(i,force){const x=L[i],c=clip(x),t=tile(i),v=t.querySelector('.v');if(v.querySelector('iframe')&&!force)return;v.querySelector('iframe')?.remove();
 const f=document.createElement('iframe');f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Clip của '+c.u;
 f.src=c.fb?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(link(c))+'&show_text=false&autoplay=true&mute=1&width=360':`${M}/player/v1/${c.id}?autoplay=1&loop=1&rel=0&muted=1&controls=0`;
-tile(i).classList.toggle('fb',!!c.fb);v.querySelector('span').textContent='Đang tải clip';v.querySelector('.tap').before(f);v.querySelector('.tap i').textContent='Bấm để nghe';tile(i).classList.remove('bad');
-if(!c.fb)setTimeout(()=>{if(f.isConnected&&!f.live)fail(f,'TikTok chưa tải được clip này. Bấm để thử lại.')},15000)}
-function fail(f,msg){const c=f.closest('.c');if(loud==+c.dataset.i)hear(-1);f.parentNode.querySelector('span').textContent=msg;c.classList.add('bad');c.querySelector('.tap i').textContent='Thử lại';f.remove()}
-function drop(i){tile(i)?.querySelector('iframe')?.remove();if(loud==i)hear(-1)}
+t.classList.toggle('fb',!!c.fb);t.classList.remove('bad','ok');t.style.setProperty('--pt',0);v.querySelector('span').textContent='@'+c.u;v.querySelector('.tap i').textContent='Bấm để nghe';v.querySelector('.tap').before(f);
+if(c.fb){f.live=1;f.onload=()=>t.classList.add('ok');return}
+// TikTok đôi khi trả về khung trống. Quá 4,5 giây không có tín hiệu thì gọi lại một lần, rồi mới báo lỗi.
+setTimeout(()=>{if(!f.isConnected||f.live)return;f.src=f.src;setTimeout(()=>f.isConnected&&!f.live&&fail(f,'TikTok chưa tải được clip này. Bấm để thử lại.'),8000)},4500)}
+function fail(f,msg){const c=f.closest('.c'),i=+c.dataset.i;if(loud==i)hear(-1);c.querySelector('.v span').textContent=msg;c.classList.remove('ok');c.classList.add('bad');c.querySelector('.tap i').textContent='Thử lại';f.remove();arm()}
+function drop(s){s.classList.remove('warm','pre');s.querySelectorAll('.c').forEach(c=>{c.querySelector('iframe')?.remove();c.classList.remove('ok')})}
+const small=innerWidth<760||navigator.deviceMemory<4,thrifty=navigator.connection?.saveData;
+let cur=-1,ahead,settle,auto=false,carry=false,due,moved=0;try{auto=localStorage['dt-auto']=='1'}catch{}
+const mine=i=>cur>=0&&(i/PER|0)==cur;
+function enter(n){const s=m.children[n];if(!s||n==cur)return;const o=m.children[cur];clearTimeout(ahead);
+if(o){if(loud>=0){carry=auto;hear(-1)}o.classList.remove('in');o.querySelectorAll('iframe').forEach(f=>say(f,'pause'))}
+cur=n;s.classList.remove('pre');s.classList.add('in','warm');s.done=new Set;
+// Giữ lại màn vừa xem để lướt ngược không phải tải lại; bỏ các màn xa hơn cho nhẹ máy.
+[...m.children].forEach((x,k)=>{if(k!=n&&(k>n+1||k<n-(small?0:1)))drop(x)});
+s.querySelectorAll('.c').forEach(c=>{const i=+c.dataset.i,x=L[i],f=c.querySelector('iframe');if(!x.shown){x.shown=1;seen.push(clip(x).id)}f?say(f,'play'):load(i)});keep();fill();
+if(carry){carry=false;const i=front(s);if(!clip(L[i]).fb)hear(i)}arm();
+const t0=Date.now(),wait=()=>{ahead=setTimeout(()=>{const ok=[...s.querySelectorAll('.c')].every(c=>c.matches('.ok,.bad'));if(!ok&&Date.now()-t0<6000)return wait();const q=m.children[n+1];
+if(!q||thrifty||document.hidden)return;if(!q.classList.contains('warm')){q.classList.add('warm','pre');q.querySelectorAll('.c').forEach(c=>load(+c.dataset.i))}},400)};wait()}
+m.addEventListener('scroll',()=>{m.querySelectorAll('.pre').forEach(s=>s.classList.remove('pre'));clearTimeout(settle);const n=here();if(n!=cur&&m.children[n]?.classList.contains('warm'))enter(n);
+// Lướt nhanh thì không tải: chỉ tải khi người xem dừng lại, để TikTok không chặn vì quá nhiều lượt gọi.
+settle=setTimeout(()=>{enter(here());const q=m.children[cur+1];if(q?.classList.contains('warm')&&!q.classList.contains('pre')&&[...q.querySelectorAll('.c')].some(c=>!c.matches('.ok,.bad')))q.classList.add('pre')},140)},{passive:true});
+// Tự chuyển: clip ở vị trí chính hết thì sang clip kế trong màn, hết 4 clip thì lướt xuống màn sau.
+function arm(){clearTimeout(due);if(!auto||cur<0)return;const s=m.children[cur],i=front(s),c=tile(i);if(c.classList.contains('bad'))due=setTimeout(()=>advance(i),1500);else if(clip(L[i]).fb)due=setTimeout(()=>advance(i),20000)}
+function advance(i){if(!auto||!mine(i))return;const s=m.children[cur];if(front(s)!=i||Date.now()-moved<900)return;if($('dlg').open||!s.querySelector('.how').hidden||document.hidden){due=setTimeout(()=>advance(i),3000);return}
+moved=Date.now();s.done.add(i);const b=cur*PER;let q=-1;for(let k=1;k<PER;k++){const j=b+(i-b+k)%PER;if(!s.done.has(j)&&!tile(j).classList.contains('bad')){q=j;break}}
+if(q<0){if(loud>=0){carry=true;hear(-1)}return step(1)}
+const on=loud==i||carry;carry=false;place(s,q);if(clip(L[q]).fb){if(on){hear(-1);carry=true}}else{tile(q).querySelector('iframe')?.contentWindow.postMessage({type:'seekTo',value:0,'x-tiktok-player':true},M);if(on)hear(q)}info(s);arm()}
+function place(s,i){const a=tile(i),b=tile(front(s));[a.dataset.p,b.dataset.p]=[b.dataset.p,a.dataset.p]}
 function hear(i){clearTimeout(heard);if(loud>=0){const o=tile(loud);say(o?.querySelector('iframe'),'mute');o?.classList.remove('on');if(o)o.querySelector('.tap i').textContent='Bấm để nghe'}
 loud=i;if(i<0||clip(L[i]).fb){loud=-1;return}heard=setTimeout(()=>L[i]&&learn(L[i].t,1),6000);const c=tile(i);say(c.querySelector('iframe'),'unMute');c.classList.add('on');c.querySelector('.tap i').textContent='Đang nghe'}
-function pull(i){const s=sec(i),o=front(s);if(o==i)return hear(loud==i?-1:i);const a=tile(i),b=tile(o);[a.dataset.p,b.dataset.p]=[b.dataset.p,a.dataset.p];
+function pull(i){const s=sec(i),o=front(s);if(o==i)return hear(loud==i?-1:i);place(s,i);
 if(clip(L[o]).fb)load(o,true); // Facebook không có lệnh tắt tiếng từ ngoài, nên tải lại ở chế độ im lặng.
-hear(i);info(s)}
-function draw(){document.querySelectorAll('[data-r]').forEach(b=>{const on=b.dataset.r==reg;b.setAttribute('aria-pressed',on);if(on)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60});L=[];hear(-1);m.innerHTML='';ob?.disconnect();
-// Chỉ tải 4 clip đang xem, và chỉ khi người xem dừng lại: lướt nhanh mà tải hết thì TikTok sẽ chặn vì quá nhiều lượt gọi.
-// Chỉ tải 4 clip đang xem, cho nhẹ máy và không vượt giới hạn nhúng.
-ob=new IntersectionObserver(a=>a.forEach(x=>{x.target.classList.toggle('in',x.isIntersecting);clearTimeout(x.target.wait);const cs=[...x.target.querySelectorAll('.c')];if(x.isIntersecting){fill();x.target.wait=setTimeout(()=>cs.forEach((c,j)=>setTimeout(()=>x.target.isConnected&&x.target.classList.contains('in')&&load(+c.dataset.i),j*200)),350)}else cs.forEach(c=>drop(+c.dataset.i))}),{root:m,threshold:.35});fill();m.scrollTop=0}
+hear(i);info(s);arm()}
+function draw(){document.querySelectorAll('[data-r]').forEach(b=>{const on=b.dataset.r==reg;b.setAttribute('aria-pressed',on);if(on)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-60});L=[];hear(-1);carry=false;clearTimeout(ahead);clearTimeout(due);clearTimeout(settle);m.innerHTML='';cur=-1;m.scrollTop=0;m.classList.toggle('auto',auto);fill();enter(0)}
 function panel(){const a=Object.entries(taste).filter(x=>T[x[0]]&&Math.abs(x[1])>.15).sort((a,b)=>b[1]-a[1]);
 $('g').innerHTML=`<h2>Có vẻ bạn thích</h2>${a.length?`<ul>${a.map(([k,v])=>`<li><span>${T[k][0]}</span><i class="${v<0?'n':''}" style="width:${Math.abs(v)*20}%;background:${T[k][1]}"></i></li>`).join('')}</ul>${a.some(x=>x[1]<0)?'<p>Thanh viền trống là loại bạn sẽ ít thấy.</p>':''}`:'<p>Chưa có gì. Hãy thả tim, bật tiếng hoặc xem cách làm một clip, các màn hình sau sẽ theo gu của bạn.</p>'}<p class="m">Thông tin này chỉ nằm trong trình duyệt của bạn, không gửi đi đâu.</p><div class="b">${a.length?'<button data-reset>Học lại từ đầu</button>':''}<button data-x>Đóng</button></div>`;$('dlg').showModal()}
 $('taste').onclick=panel;
+function mixer(){const n=k=>DATA.reduce((s,t)=>s+(t.top.includes(k)?t.clips.length:0),0),ks=[...YOUNG,...Object.keys(T).filter(k=>!YOUNG.includes(k)&&n(k)>=4)];
+$('g').innerHTML=`<h2>Trộn thể loại</h2><p>Chọn các thể loại, mỗi ô trên màn hình sẽ là một loại.</p><div class="b">${ks.map(k=>`<button data-mk="${k}" aria-pressed="${mix.includes(k)}">${T[k][0]}</button>`).join('')}</div><div class="b"><button class="f" data-go>Xem mix này</button><button data-x>Đóng</button></div>`;$('dlg').setAttribute('aria-label','Trộn thể loại');if(!$('dlg').open)$('dlg').showModal()}
 const here=()=>Math.round(m.scrollTop/m.children[0].offsetHeight),step=d=>m.children[Math.max(0,Math.min(m.children.length-1,here()+d))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-addEventListener('message',v=>{if(v.origin!=M||!v.data?.['x-tiktok-player'])return;const f=[...m.querySelectorAll('iframe')].find(f=>f.contentWindow==v.source);if(!f)return;f.live=1;const c=f.closest('.c');
-if(v.data.type=='onPlayerReady'){say(f,'play');if(+c.dataset.i==loud)say(f,'unMute')}
-if(v.data.type=='onPlayerError')fail(f,[1001,2001].includes(+(v.data.value?.errorCode??v.data.value))?'Clip này không còn xem được ở đây. Hãy bấm Đổi clip.':'TikTok chưa tải được clip này. Bấm để thử lại.')});
+addEventListener('message',v=>{if(v.origin!=M||!v.data?.['x-tiktok-player'])return;const f=[...m.querySelectorAll('iframe')].find(f=>f.contentWindow==v.source);if(!f)return;f.live=1;const c=f.closest('.c'),i=+c.dataset.i,d=v.data,on=mine(i);
+if(d.type=='onPlayerReady'){c.classList.add('ok');if(on||!f.ran)say(f,'play');if(i==loud)say(f,'unMute')}
+if(d.type=='onStateChange'){if(d.value==1){c.classList.add('ok');f.ran=1;if(!on)say(f,'pause')}if(d.value==0&&on)advance(i)}
+if(d.type=='onCurrentTime'&&auto&&on)c.style.setProperty('--pt',(d.value?.currentTime/d.value?.duration||0).toFixed(3));
+if(d.type=='onPlayerError'){const n=+(d.value?.errorCode??d.value);if(n==3002)return; // Trình duyệt chưa cho tự phát, clip vẫn bấm xem được.
+const x=L[i];if((n==1001||n==2001)&&(x.skip=(x.skip||0)+1)<Math.min(3,x.t.clips.length)){x.k++;load(i,true);if(front(c.closest('.s'))==i)info(c.closest('.s'));return}
+fail(f,'TikTok chưa tải được clip này. Bấm để thử lại.')}});
 $('up').onclick=()=>step(-1);$('dn').onclick=()=>step(1);
 addEventListener('keydown',v=>{if($('dlg').open)return;const d={ArrowDown:1,ArrowUp:-1}[v.key];if(d){v.preventDefault();return step(d)}
 if(v.key=='ArrowRight'||v.key=='ArrowLeft'){const s=m.children[here()],i=front(s),b=i-i%PER;pull(b+(i-b+(v.key=='ArrowRight'?1:PER-1))%PER)}});
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)m.addEventListener('pointermove',v=>{m.style.setProperty('--mx',(v.clientX/innerWidth-.5).toFixed(3));m.style.setProperty('--my',(v.clientY/innerHeight-.5).toFixed(3))});
 document.addEventListener('click',async v=>{if(v.target==$('dlg'))return $('dlg').close();const l=v.target.closest('[data-t],button');if(!l)return;const d=l.dataset,s=l.closest('.s'),i=s?front(s):-1,x=L[i];
 if('t' in d)return learn(x.t,1.5);
-if(d.r){reg=d.r;draw()}else if(l.className=='tap'){const c=l.closest('.c');c.classList.contains('bad')?load(+c.dataset.i,true):pull(+c.dataset.i)}else if('x' in d)$('dlg').close();else if('reset' in d){taste={};like=new Set;keep();$('dlg').close();draw()}
+if(d.r=='mix')return mixer();if(d.mk){mix=mix.includes(d.mk)?mix.filter(k=>k!=d.mk):[...mix,d.mk];l.setAttribute('aria-pressed',mix.includes(d.mk));$('g').querySelector('[data-go]').disabled=!mix.length;return}
+if('go' in d){try{localStorage['dt-mix']=JSON.stringify(mix)}catch{}reg='mix';$('dlg').close();return draw()}
+if(d.r){reg=d.r;draw()}else if(l.className=='tap'){const c=l.closest('.c');c.classList.contains('bad')?(load(+c.dataset.i,true),arm()):pull(+c.dataset.i)}else if('x' in d)$('dlg').close();else if('reset' in d){taste={};like=new Set;keep();$('dlg').close();draw()}
 else if('h' in d){const h=s.querySelector('.how');h.hidden=!h.hidden;s.firstChild.classList.toggle('o',!h.hidden);l.setAttribute('aria-expanded',!h.hidden);l.textContent=h.hidden?'Cách làm':'Thu gọn';if(!h.hidden)learn(x.t,1)}
-else if('n' in d){const on=loud==i;x.k++;load(i,true);info(s);hear(on?i:-1);s.querySelector('[data-n]').focus()}
+else if('n' in d){const on=loud==i;x.k++;load(i,true);info(s);hear(on?i:-1);arm();s.querySelector('[data-n]').focus()}
+else if('a' in d){auto=!auto;carry=false;try{localStorage['dt-auto']=auto?1:0}catch{}m.classList.toggle('auto',auto);m.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',auto));m.children[cur].done=new Set;arm()}
 else if('k' in d){const id=clip(x).id,on=!like.has(id);on?like.add(id):like.delete(id);l.setAttribute('aria-pressed',on);learn(x.t,on?2:-2)}
 else if('less' in d){learn(x.t,-3);step(1)}
 else if('c' in d){learn(x.t,1.5);try{await navigator.clipboard.writeText(x.t.cap+'\n'+x.t.tags.map(k=>'#'+k).join(' '));l.textContent='Đã chép'}catch{l.textContent='Chưa chép được'}setTimeout(()=>l.textContent='Chép caption',1600)}});
